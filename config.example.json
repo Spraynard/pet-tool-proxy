@@ -1,0 +1,18 @@
+{
+  "_comment": "Copy to config.json (git-ignored) and fill in what you use. Any key may be left out; environment variables override these.",
+
+  "real_llama_server": "",
+  "real_llama_server_prefix": [],
+
+  "notes_dir": "",
+  "notes_globs": ["**/*.md"],
+
+  "big_brain_url": "",
+  "big_brain_model": "",
+
+  "tools_skip_models": "",
+  "tools_min_tokens": 200,
+  "mood_delay": 2.5,
+  "log_file": "~/Library/Logs/pet-tool-proxy.log",
+  "pid_file": "~/.cache/pet-tool-proxy/llama-server.pid"
+}

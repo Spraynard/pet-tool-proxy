@@ -1,0 +1,4 @@
+config.json
+bin/screen-ocr
+__pycache__/
+.DS_Store

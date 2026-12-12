@@ -1,0 +1,9 @@
+#!/bin/sh
+# Launched by the MiniCPM Desk Pet gateway in place of llama-server
+# (via MINICPM_LLAMA_SERVER). Hands off to the tool proxy, which starts the real one.
+# Apps get a minimal PATH, so look for Python 3.9+ in the usual places; $PET_PYTHON wins.
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+for PY in "$PET_PYTHON" /usr/local/bin/python3 /opt/homebrew/bin/python3 /usr/bin/python3; do
+    [ -n "$PY" ] && [ -x "$PY" ] && break
+done
+exec "$PY" -I "$DIR/pet_tool_proxy.py" "$@"
