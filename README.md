@@ -1,6 +1,12 @@
 # pet-tool-proxy
 
-A plugin that gives the MiniCPM Desk Pet's local model tool calls, without modifying the app.
+A plugin that gives the [MiniCPM Desk Pet](https://github.com/OpenBMB/MiniCPM-Desk-Pet)'s local
+model tool calls, without modifying the app.
+
+> **Unofficial.** This is an independent community project, not affiliated with or endorsed by
+> OpenBMB or the MiniCPM Desk Pet project. It contains none of the app's code: it works only
+> through the app's `MINICPM_LLAMA_SERVER` launch variable and local HTTP. Tested with
+> MiniCPM Desk Pet 0.10.0; an app update that changes those internals may break it.
 
 The pet's gateway starts whatever `$MINICPM_LLAMA_SERVER` points at in place of its bundled
 `llama-server`. `bin/llama-server` is that stand-in:
@@ -93,3 +99,7 @@ curl -X POST localhost:18765/api/load-model -H 'Content-Type: application/json' 
   can change is the pet's animation, so a prompt injected through that text can't do any
   damage. Keep it that way when adding tools: a tool that writes or sends anything should
   not share a turn with tools that read untrusted text.
+
+## License
+
+MIT; see [LICENSE](LICENSE). MiniCPM Desk Pet itself is AGPL-3.0 and is not included here.
